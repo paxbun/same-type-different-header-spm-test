@@ -9,9 +9,17 @@ let package = Package(
         .executableTarget(
             name: "SameTypeDifferentHeaderSpmTest",
             dependencies: [
-                "FirstCLibrary",
-                "SecondCLibrary",
+                "FirstLibrary",
+                "SecondLibrary",
             ],
+        ),
+        .target(
+            name: "FirstLibrary",
+            dependencies: ["FirstCLibrary"],
+        ),
+        .target(
+            name: "SecondLibrary",
+            dependencies: ["SecondCLibrary"],
         ),
         .binaryTarget(
             name: "FirstCLibrary",
